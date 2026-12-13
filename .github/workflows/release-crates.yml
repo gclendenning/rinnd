@@ -72,6 +72,9 @@ jobs:
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
 
       - name: Publish
-        run: cargo publish --locked -p rinnd-core -p rinnd-simd
+        # Stable cargo 1.89 only accepts a single -p for publish; the crates are independent.
+        run: |
+          cargo publish --locked -p rinnd-core
+          cargo publish --locked -p rinnd-simd
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
